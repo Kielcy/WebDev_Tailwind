@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-white-400">
+    <header>
+      <nav
+        class="px-12 py-3 bg-white shadow-sm flex items-center justify-between"
+      >
+        <div class="flex items-center justify-center gap-4">
+          <div
+            class="font-semibold w-10 h-10 bg-blue-600 text-white rounded-md flex items-center justify-center"
+          >
+            C
+          </div>
+          <div class="text-lg font-medium">Charles Discaya</div>
+        </div>
+        
+        <div class="hidden md:flex gap-4">
+          <a href="#" class="text-sm hover:text-blue-600">Home</a>
+          <a href="#components" class="text-sm hover:text-blue-600">Components</a>
+          <a href="#practice" class="text-sm hover:text-blue-600">Practice</a>
+        </div>
+        
+        <button 
+          id="hamburger"
+          onclick="toggleMenu()"
+          class="md:hidden flex flex-col gap-1.5 p-2"
+          aria-label="Toggle menu"
+        >
+          <span class="w-6 h-0.5 bg-gray-700 transition-all"></span>
+          <span class="w-6 h-0.5 bg-gray-700 transition-all"></span>
+          <span class="w-6 h-0.5 bg-gray-700 transition-all"></span>
+        </button>
+      </nav>
+      
+      <div 
+        id="mobileMenu" 
+        class="md:hidden hidden bg-white border-b shadow-sm"
+      >
+        <div class="flex flex-col px-12 py-4 gap-3">
+          <a href="#" class="text-sm hover:text-blue-600 py-2">Home</a>
+          <a href="#components" class="text-sm hover:text-blue-600 py-2">Components</a>
+          <a href="#practice" class="text-sm hover:text-blue-600 py-2">Practice</a>
+        </div>
+      </div>
+
+      <div class="mx-16 my-12 bg-white px-12 py-8 rounded-2xl shadow">
+        <h1 class="font-bold text-2xl mb-2">
+          Build Interfaces fast with Tailwind CSS
+        </h1>
+        <p class="text-gray-600 mb-6">
+          Utility-first classes let you compose UI directly to HTML. Happy
+          learning and coding using TailwindCSS!
+        </p>
+        <div class="space-x-2">
+          <a href="#components" class="px-4 py-2 rounded bg-blue-600 text-white"
+            >Try Components</a
+          >
+          <a href="#practice" class="px-4 py-2 rounded border"
+            >Do practice tasks</a
+          >
+        </div>
+      </div>
+    </header>
+    
+    <main>
+      <section id="components" class="px-16 mt-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Card components</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-1">User</h3>
+                <p class="text-gray-500 text-sm">Name, role, quick actions.</p>
+              </div>
+              <button 
+                onclick="editUser()"
+                class="text-sm text-gray-500 hover:text-blue-600 transition font-medium"
+              >
+                Edit
+              </button>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+            <h3 class="text-lg font-bold text-gray-900 mb-1">Stats</h3>
+            <p class="text-gray-500 text-sm mb-6">Show counters or badges here.</p>
+            <div class="flex items-baseline gap-3">
+              <div class="text-5xl font-bold text-gray-900" id="statsCount">42</div>
+              <div class="text-gray-500 text-sm font-medium">active</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+            <h3 class="text-lg font-bold text-gray-900 mb-1">Notes</h3>
+            <p class="text-gray-500 text-sm mb-4">Short multi-line content fits well.</p>
+          </div>
+        </div>
+      
+      </section>
+
+      <section id="practice" class="px-16 mt-12 mb-16">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Simple form</h2>
+        <div class="flex gap-6">
+        <div class="bg-white rounded-xl border border-gray-200 p-8 flex-1">
+          <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-6">
+            <div>
+              <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name"
+                placeholder="Your name"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+              <input 
+                type="text" 
+                id="email" 
+                name="email"
+                placeholder="you@example.com"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+              />
+            </div>
+
+            <div>
+              <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+              <textarea 
+                id="message" 
+                name="message"
+                placeholder="Short note"
+                rows="4"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition resize-none"
+              ></textarea>
+            </div>
+
+            <div class="flex justify-between items-center pt-2">
+              <p class="text-sm text-gray-500">Try changing classes to see effects.</p>
+              <button 
+                type="submit"
+                class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium shadow-sm"
+              >
+                Send
+              </button>
+            </div>
+          </form>
+          <div id="successMessage" class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg hidden">
+            <p class="text-green-800 text-sm font-medium">✓ Form submitted successfully!</p>
+          </div>
+          <div id="submissionsSection" class="mt-8 pt-8 border-t border-gray-200 hidden">
+            <h3 class="text-lg font-bold text-gray-900 mb-4">Form Submissions</h3>
+            <div id="submissionsList" class="space-y-4">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-16 mt-12 mb-16">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Table</h2>
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200">
+                <th class="text-left py-4 px-6 text-gray-700 font-semibold text-sm">#</th>
+                <th class="text-left py-4 px-6 text-gray-700 font-semibold text-sm">Name</th>
+                <th class="text-left py-4 px-6 text-gray-700 font-semibold text-sm">Role</th>
+                <th class="text-left py-4 px-6 text-gray-700 font-semibold text-sm">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                <td class="py-4 px-6 text-gray-600">1</td>
+                <td class="py-4 px-6 text-gray-900 font-medium">Kiel</td>
+                <td class="py-4 px-6 text-gray-600">Student</td>
+                <td class="py-4 px-6">
+                  <span class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Active</span>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                <td class="py-4 px-6 text-gray-600">2</td>
+                <td class="py-4 px-6 text-gray-900 font-medium">Johnny</td>
+                <td class="py-4 px-6 text-gray-600">Instructor</td>
+                <td class="py-4 px-6">
+                  <span class="inline-block px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">Pending</span>
+                </td>
+              </tr>
+                 <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                <td class="py-4 px-6 text-gray-600">3</td>
+                <td class="py-4 px-6 text-gray-900 font-medium">Regin</td>
+                <td class="py-4 px-6 text-gray-600">Dropped Student</td>
+                <td class="py-4 px-6">
+                  <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Inactive</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-white border-t mx-16 py-8">
+      <div class="px-16 text-center text-gray-500 text-sm">
+        <p>Use this file to teach utility classes and rapid prototyping</p>
+      </div>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById('mobileMenu');
+        menu.classList.toggle('hidden');
+      }
+
+      function editUser() {
+        alert('Edit user clicked!');
+      }
+
+      function handleSubmit(event) {
+        event.preventDefault();
+        const form = event.target;
+        const formData = new FormData(form);
+        
+        const successMsg = document.getElementById('successMessage');
+        successMsg.classList.remove('hidden');
+        
+        setTimeout(() => {
+          successMsg.classList.add('hidden');
+        }, 3000);
+        
+        const submissionsSection = document.getElementById('submissionsSection');
+        const submissionsList = document.getElementById('submissionsList');
+        
+        const submission = document.createElement('div');
+        submission.className = 'p-4 bg-gray-50 rounded-lg border border-gray-200';
+        submission.innerHTML = `
+          <p class="text-sm text-gray-600 mb-1"><strong>Name:</strong> ${formData.get('name')}</p>
+          <p class="text-sm text-gray-600 mb-1"><strong>Email:</strong> ${formData.get('email')}</p>
+          <p class="text-sm text-gray-600"><strong>Message:</strong> ${formData.get('message')}</p>
+        `;
+        
+        submissionsList.appendChild(submission);
+        submissionsSection.classList.remove('hidden');
+        
+        form.reset();
+      }
+
+      function addTableRow() {
+        const tableBody = document.getElementById('tableBody');
+        const rowCount = tableBody.children.length + 1;
+        
+        const statuses = ['Active', 'Pending', 'Inactive'];
+        const statusColors = {
+          'Active': 'bg-green-100 text-green-700',
+          'Pending': 'bg-yellow-100 text-yellow-700',
+          'Inactive': 'bg-gray-100 text-gray-700'
+        };
+        const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+        
+        const newRow = document.createElement('tr');
+        newRow.className = 'border-b border-gray-100 hover:bg-gray-50 transition';
+        newRow.innerHTML = `
+          <td class="py-4 px-6 text-gray-600">${rowCount}</td>
+          <td class="py-4 px-6 text-gray-900 font-medium">User ${rowCount}</td>
+          <td class="py-4 px-6 text-gray-600">Member</td>
+          <td class="py-4 px-6">
+            <span class="inline-block px-3 py-1 ${statusColors[randomStatus]} rounded-full text-sm font-medium">${randomStatus}</span>
+          </td>
+        `;
+        
+        tableBody.appendChild(newRow);
+      }
+    </script>
+  </body>
+</html>
