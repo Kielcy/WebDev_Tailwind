@@ -1,0 +1,49 @@
+.car-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+.car-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.car-list-title {
+  color: var(--color-text-primary);
+  font-size: 32px;
+  font-weight: normal;
+}
+
+.car-list-actions {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.table-container {
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.loading {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-secondary);
+}
+
+.text-center {
+  text-align: center;
+  padding: var(--spacing-lg);
+  color: var(--color-text-muted);
+}
+
+.btn-sm {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 14px;
+  margin-right: var(--spacing-xs);
+}
+

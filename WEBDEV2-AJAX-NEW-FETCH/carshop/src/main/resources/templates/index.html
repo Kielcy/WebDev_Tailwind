@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Shop - Fetch API</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/design-system.css}">
+
+    <!-- ✅ Visible Scrollbar Styling -->
+    <style>
+        .visible-scroll::-webkit-scrollbar { width: 10px; }
+        .visible-scroll::-webkit-scrollbar-track { background: #e5e7eb; }
+        .visible-scroll::-webkit-scrollbar-thumb { background: #9ca3af; border-radius: 6px; }
+        .visible-scroll { scrollbar-width: thin; scrollbar-color: #9ca3af #e5e7eb; }
+    </style>
+</head>
+
+<body style="background-color: var(--color-background); color: var(--color-text-primary); padding: 20px;">
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="max-w-sm mx-auto card mt-20">
+    <h2 class="text-xl font-semibold text-center mb-4" style="color: var(--color-text-primary);">Login</h2>
+
+    <form id="loginForm" class="space-y-4">
+
+        <div>
+            <label class="block mb-1" style="color: var(--color-text-primary);">Username</label>
+            <input type="text" id="username" class="form-control">
+            <p id="usernameError" style="color: var(--color-error); font-size: 14px; margin-top: 4px;" class="hidden">Username is required</p>
+        </div>
+
+        <div>
+            <label class="block mb-1" style="color: var(--color-text-primary);">Password</label>
+            <input type="password" id="password" class="form-control">
+            <p id="passwordError" style="color: var(--color-error); font-size: 14px; margin-top: 4px;" class="hidden">Password is required</p>
+        </div>
+
+        <p id="loginError" style="color: var(--color-error); font-size: 14px; text-align: center;" class="hidden">
+            Incorrect username or password
+        </p>
+
+        <button class="btn btn-primary w-full">Login</button>
+    </form>
+</div>
+
+<!-- CAR APP SCREEN -->
+<div id="carApp" class="max-w-6xl mx-auto card hidden">
+
+    <h1 class="text-2xl font-normal text-center mb-6" style="color: var(--color-text-primary);">Car Shop</h1>
+
+    <div class="flex justify-end mb-4">
+        <button onclick="logout()" class="btn btn-secondary mr-2">Logout</button>
+        <button onclick="openForm()" class="btn btn-primary">+ Add Car</button>
+    </div>
+
+    <!-- ✅ SCROLLABLE ADD/EDIT MODAL -->
+    <div id="carFormModal" class="fixed inset-0 hidden items-center justify-center flex" style="background-color: rgba(0, 0, 0, 0.5);">
+        <div class="card w-full max-w-lg h-[450px] overflow-y-scroll visible-scroll">
+            <h2 id="formTitle" class="text-xl font-semibold mb-4" style="color: var(--color-text-primary);">Add New Car</h2>
+
+            <form id="carForm" class="space-y-4">
+                <input type="hidden" id="carId" />
+
+                <div><label style="color: var(--color-text-primary);">License Plate</label><input type="text" id="licensePlateNumber" class="form-control" required></div>
+                <div><label style="color: var(--color-text-primary);">Make</label><input type="text" id="make" class="form-control" required></div>
+                <div><label style="color: var(--color-text-primary);">Model</label><input type="text" id="model" class="form-control" required></div>
+                <div><label style="color: var(--color-text-primary);">Year</label><input type="number" id="year" class="form-control" required></div>
+                <div><label style="color: var(--color-text-primary);">Color</label><input type="text" id="color" class="form-control"></div>
+                <div><label style="color: var(--color-text-primary);">Body Type</label><input type="text" id="bodyType" class="form-control"></div>
+                <div><label style="color: var(--color-text-primary);">Engine Type</label><input type="text" id="engineType" class="form-control"></div>
+                <div><label style="color: var(--color-text-primary);">Transmission</label><input type="text" id="transmission" class="form-control"></div>
+
+                <div class="flex justify-end space-x-2">
+                    <button type="button" onclick="closeForm()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CAR TABLE -->
+    <div class="overflow-x-auto">
+        <table class="min-w-full border-collapse table-auto">
+            <thead>
+                <tr style="background-color: var(--color-secondary);">
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">ID</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Plate</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Make</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Model</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Year</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Color</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Body</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Engine</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Transmission</th>
+                    <th style="color: var(--color-text-primary); padding: 12px; border-bottom: 2px solid var(--color-primary);">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="car-table-body" style="background-color: var(--color-surface);"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- External JavaScript Files - Load in order -->
+<script th:src="@{/js/api/carApi.js}"></script>
+<script th:src="@{/js/auth/authService.js}"></script>
+<script th:src="@{/js/ui/carTable.js}"></script>
+<script th:src="@{/js/ui/carForm.js}"></script>
+<script th:src="@{/js/ui/loginForm.js}"></script>
+<script th:src="@{/js/app/carApp.js}"></script>
+<script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>
